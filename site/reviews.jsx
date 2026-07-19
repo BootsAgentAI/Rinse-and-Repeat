@@ -8,27 +8,27 @@ function ReviewsScreen({ go }) {
   return (
     <div>
       {window.RNRPageHead({ eyebrow: 'Reviews', title: 'What your neighbors', highlight: 'are saying', sub: 'Real reviews from residential and commercial customers across Plainfield & Naperville.' })}
-      <section style={{ background: 'var(--paper)', padding: '56px 0 0' }}>
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 28px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 18, marginTop: -96 }}>
+      <section style={{ background: 'var(--paper)', padding: 'clamp(40px,7vw,56px) 0 0' }}>
+        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter-x)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(220px,100%),1fr))', gap: 18, marginTop: -96 }}>
             {stats.map(([n, l]) => (
               <div key={l} style={{ background: 'var(--white)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)', padding: '28px 24px', textAlign: 'center' }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 44, color: 'var(--orange-500)', lineHeight: 1 }}>{n}</div>
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: 'clamp(36px,6vw,44px)', color: 'var(--orange-500)', lineHeight: 1 }}>{n}</div>
                 <div style={{ color: 'var(--gray-600)', fontSize: 14.5, marginTop: 8, fontWeight: 500 }}>{l}</div>
               </div>
             ))}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 18, marginTop: 40 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(380px,100%),1fr))', gap: 18, marginTop: 40 }}>
             {D.reviews.map((r) => <ReviewCard key={r.name} {...r} />)}
           </div>
         </div>
       </section>
 
       {/* Leave a review */}
-      <section style={{ background: 'var(--black-950)', padding: '80px 0', marginTop: 72 }}>
-        <div style={{ maxWidth: 620, margin: '0 auto', padding: '0 28px', textAlign: 'center' }}>
+      <section style={{ background: 'var(--black-950)', padding: 'clamp(56px,9vw,80px) 0', marginTop: 'clamp(48px,8vw,72px)' }}>
+        <div style={{ maxWidth: 620, margin: '0 auto', padding: '0 var(--gutter-x)', textAlign: 'center' }}>
           <div style={{ display: 'inline-flex', marginBottom: 18 }}><Badge variant="orange" dot>Leave a review</Badge></div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 34, color: '#fff', margin: '0 0 8px' }}>How did we do?</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'clamp(27px,5.5vw,34px)', color: '#fff', margin: '0 0 8px' }}>How did we do?</h2>
           <p style={{ color: 'rgba(255,255,255,.65)', margin: '0 0 28px' }}>Your feedback helps us improve and helps neighbors find us.</p>
           {sent ? (
             <div style={{ background: 'var(--charcoal-700)', borderRadius: 'var(--radius-lg)', padding: 40, color: '#fff' }}>

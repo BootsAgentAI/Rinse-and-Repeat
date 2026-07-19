@@ -92,7 +92,7 @@
         <form onSubmit={(e)=>{e.preventDefault();submit();}} style={{ display:'flex', flexDirection:'column', gap:14 }}>
           <Input label="Business name" value={f.name} onChange={(e)=>setF((p)=>({...p,name:e.target.value,slug:p.slug||slugify(e.target.value)}))} placeholder="e.g. Rinse n Repeat" />
           <Input label="Booking web address" value={f.slug} onChange={set('slug')} hint="Used in your booking link (letters, numbers, dashes)" placeholder="rinse-n-repeat" />
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
+          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(160px,100%),1fr))', gap:12 }}>
             <Input label="Phone" value={f.phone} onChange={set('phone')} placeholder="(555) 000-0000" />
             <Input label="Service area" value={f.area} onChange={set('area')} placeholder="Plainfield, IL" />
           </div>

@@ -13,9 +13,9 @@ function ProjectsScreen({ go }) {
   return (
     <div>
       {window.RNRPageHead({ eyebrow: 'Our Work', title: 'Before &', highlight: 'after', sub: 'A look at recent residential and commercial jobs across the Plainfield & Naperville area.' })}
-      <section style={{ background: 'var(--paper)', padding: '48px 0 88px' }}>
-        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 28px' }}>
-          <div style={{ display: 'flex', gap: 10, marginBottom: 32 }}>
+      <section style={{ background: 'var(--paper)', padding: 'clamp(36px,6vw,48px) 0 clamp(60px,9vw,88px)' }}>
+        <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: '0 var(--gutter-x)' }}>
+          <div style={{ display: 'flex', gap: 10, marginBottom: 32, flexWrap: 'wrap' }}>
             {['All', 'Residential', 'Commercial'].map((f) => {
               const active = filter === f;
               return (
@@ -26,7 +26,7 @@ function ProjectsScreen({ go }) {
               );
             })}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 22 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(300px,100%),1fr))', gap: 22 }}>
             {shown.map((p, i) => <ProjectCard key={i} image={p.image} category={p.category} caption={p.caption} height={250} />)}
           </div>
           <div style={{ textAlign: 'center', marginTop: 52 }}>
