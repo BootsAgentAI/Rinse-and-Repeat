@@ -16,7 +16,7 @@ function HomeScreen({ go }) {
           </p>
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <Button variant="primary" size="lg" iconLeft={<Icon name="calendar" size={20} />} onClick={() => go('Book')}>Book an Appointment</Button>
-            <Button variant="outline" size="lg" onClick={() => go('Services')}>Explore Services</Button>
+            <Button variant="dark" size="lg" onClick={() => go('Services')}>Explore Services</Button>
           </div>
           <div style={{ display: 'flex', gap: 26, marginTop: 40, flexWrap: 'wrap' }}>
             {[['star', '4.9 average rating'], ['shield-check', 'Licensed & insured'], ['clock', D.brand.hours]].map(([ic, t]) => (
