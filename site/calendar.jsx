@@ -57,25 +57,25 @@
     const set = (k) => (e) => setF((p) => ({ ...p, [k]: e.target.value }));
     const save = async () => { setBusy(true); try { await onSave(f); } catch (err) { alert(err.message || 'Could not save.'); } finally { setBusy(false); } };
     return (
-      <div onClick={onClose} style={{ position:'fixed', inset:0, background:'rgba(11,11,12,.55)', zIndex:100, display:'flex', alignItems:'flex-start', justifyContent:'center', padding:'40px 20px', overflow:'auto' }}>
-        <div onClick={(e)=>e.stopPropagation()} style={{ background:'#fff', borderRadius:'var(--radius-2xl)', boxShadow:'var(--shadow-lg)', padding:32, width:'100%', maxWidth:520 }}>
+      <div onClick={onClose} style={{ position:'fixed', inset:0, background:'rgba(11,11,12,.55)', zIndex:100, display:'flex', alignItems:'flex-start', justifyContent:'center', padding:'24px 14px', overflow:'auto' }}>
+        <div onClick={(e)=>e.stopPropagation()} style={{ background:'#fff', borderRadius:'var(--radius-2xl)', boxShadow:'var(--shadow-lg)', padding:'clamp(20px,5vw,32px)', width:'100%', maxWidth:520 }}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:20 }}>
             <h2 style={{ fontFamily:'var(--font-display)', fontWeight:800, fontSize:22, margin:0, color:'var(--black-900)' }}>{initial.id ? 'Edit appointment' : 'New appointment'}</h2>
             <button onClick={onClose} style={{ background:'none', border:'none', cursor:'pointer', color:'var(--gray-500)', display:'inline-flex' }}><Icon name="x" size={22} /></button>
           </div>
           <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap:12 }}>
               <Input label="Customer name" value={f.customer_name} onChange={set('customer_name')} placeholder="Full name" />
               <Input label="Phone" value={f.phone} onChange={set('phone')} placeholder="(555) 000-0000" />
             </div>
             <Input label="Email" type="email" value={f.email} onChange={set('email')} placeholder="you@email.com" />
             <Select label="Service" placeholder="Choose a service" value={f.service} onChange={set('service')} options={D.serviceOptions} />
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap:12 }}>
               <Input label="Date" type="date" value={f.scheduled_date} onChange={set('scheduled_date')} />
               <Select label="Time" placeholder="Any time" value={f.time_window} onChange={set('time_window')} options={['Morning (9am–12pm)','Midday (12pm–3pm)','Afternoon (3pm–6pm)','Flexible / any time']} />
             </div>
             <Input label="Address" value={f.address} onChange={set('address')} placeholder="Street, city, ZIP" />
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(min(200px,100%),1fr))', gap:12 }}>
               <Select label="Property type" value={f.property_type} onChange={set('property_type')} options={['Residential','Commercial']} />
               <Select label="Status" value={f.status} onChange={set('status')} options={Object.keys(STATUS).map((k)=>({value:k,label:STATUS[k].label}))} />
             </div>
@@ -125,6 +125,7 @@
   const navBtn = { background:'#fff', border:'1.5px solid var(--gray-200)', borderRadius:'var(--radius-md)', cursor:'pointer', color:'var(--gray-700)', padding:'8px 9px', display:'inline-flex' };
 
   function Admin({ tenant, onLock }) {
+    const isMobile = window.RNRUseIsMobile();
     const [items, setItems] = React.useState(null);
     const [error, setError] = React.useState(null);
     const [cursor, setCursor] = React.useState(() => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; });
@@ -162,7 +163,7 @@
     const saveModal = async (f) => { if (f.id) { const {id,...patch}=f; delete patch.tenant_id; delete patch.created_at; delete patch.updated_at; delete patch.source; await window.RNRStore.update(id, patch); } else { await window.RNRStore.create(f); setSelected(f.scheduled_date); } setModal(null); };
 
     const StatCard = ({ n, label, color }) => (
-      <div style={{ background:'#fff', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'18px 20px', flex:1 }}>
+      <div style={{ background:'#fff', borderRadius:'var(--radius-lg)', boxShadow:'var(--shadow-sm)', padding:'18px 20px', flex:'1 1 150px' }}>
         <div style={{ fontFamily:'var(--font-display)', fontWeight:900, fontSize:32, color: color||'var(--black-900)', lineHeight:1 }}>{n}</div>
         <div style={{ fontSize:13, color:'var(--gray-600)', marginTop:6, fontWeight:500 }}>{label}</div>
       </div>
@@ -171,7 +172,7 @@
     return (
       <div style={{ fontFamily:'var(--font-body)', background:'var(--paper)', minHeight:'100vh' }}>
         <header style={{ background:'var(--black-950)', borderBottom:'1px solid var(--border-on-dark)' }}>
-          <div style={{ maxWidth:1240, margin:'0 auto', padding:'14px 24px', display:'flex', alignItems:'center', gap:16 }}>
+          <div style={{ maxWidth:1240, margin:'0 auto', padding:'14px var(--gutter-x)', display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
             <img src="assets/logo-dark.png" alt="Rinse n Repeat" style={{ height:40 }} />
             <span style={{ color:'rgba(255,255,255,.55)', fontSize:14, fontWeight:600, borderLeft:'1px solid rgba(255,255,255,.2)', paddingLeft:16 }}>Appointment Manager{tenant && tenant.name ? ' · ' + tenant.name : ''}</span>
             <span style={{ marginLeft:'auto', display:'flex', gap:12, alignItems:'center' }}>
@@ -182,8 +183,8 @@
           </div>
         </header>
 
-        <div style={{ maxWidth:1240, margin:'0 auto', padding:'26px 24px 60px' }}>
-          <div style={{ display:'flex', gap:16, marginBottom:22 }}>
+        <div style={{ maxWidth:1240, margin:'0 auto', padding:'26px var(--gutter-x) 60px' }}>
+          <div style={{ display:'flex', gap:12, marginBottom:22, flexWrap:'wrap' }}>
             <StatCard n={stats.today} label="Today" color="var(--orange-500)" />
             <StatCard n={stats.week} label="Next 7 days" />
             <StatCard n={stats.pending} label="Pending confirmation" color="var(--orange-600)" />
@@ -196,13 +197,13 @@
               const lbl = k==='all' ? 'All' : STATUS[k].label;
               return <button key={k} onClick={()=>setFilter(k)} style={{ padding:'8px 15px', borderRadius:'var(--radius-pill)', cursor:'pointer', fontFamily:'var(--font-body)', fontWeight:600, fontSize:13.5, transition:'var(--t-all)', background: active ? 'var(--black-950)' : '#fff', color: active ? '#fff' : 'var(--gray-700)', border:'1.5px solid ' + (active ? 'var(--black-950)' : 'var(--gray-200)') }}>{lbl}</button>;
             })}
-            <div style={{ marginLeft:'auto', width:260 }}>
+            <div style={{ marginLeft:'auto', flex:'1 1 200px', maxWidth:300, minWidth:180 }}>
               <Input placeholder="Search name, address, service…" value={query} onChange={(e)=>setQuery(e.target.value)} icon={<Icon name="search" size={17} />} />
             </div>
           </div>
 
-          <div style={{ display:'grid', gridTemplateColumns:'1.6fr 1fr', gap:22, alignItems:'start' }}>
-            <div style={{ background:'#fff', borderRadius:'var(--radius-xl)', boxShadow:'var(--shadow-sm)', padding:22 }}>
+          <div style={{ display:'grid', gridTemplateColumns: isMobile ? '1fr' : '1.6fr 1fr', gap:22, alignItems:'start' }}>
+            <div style={{ background:'#fff', borderRadius:'var(--radius-xl)', boxShadow:'var(--shadow-sm)', padding: isMobile ? 12 : 22 }}>
               <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
                 <h2 style={{ fontFamily:'var(--font-display)', fontWeight:800, fontSize:22, margin:0, color:'var(--black-900)' }}>{MONTHS[cursor.m]} {cursor.y}</h2>
                 <div style={{ display:'flex', gap:8 }}>
@@ -211,7 +212,7 @@
                   <button onClick={()=>setCursor((c)=>{ const d=new Date(c.y,c.m+1,1); return {y:d.getFullYear(),m:d.getMonth()}; })} style={navBtn}><Icon name="chevron-right" size={18} /></button>
                 </div>
               </div>
-              <div style={{ display:'grid', gridTemplateColumns:'repeat(7,1fr)', gap:6 }}>
+              <div style={{ display:'grid', gridTemplateColumns:'repeat(7,1fr)', gap: isMobile ? 3 : 6 }}>
                 {DOW.map((d)=><div key={d} style={{ textAlign:'center', fontSize:11.5, fontWeight:700, color:'var(--gray-500)', letterSpacing:'.04em', padding:'2px 0' }}>{d.toUpperCase()}</div>)}
                 {weeks.map((row,wi)=>row.map((d,di)=>{
                   const inMonth = d.getMonth() === cursor.m;
@@ -221,7 +222,7 @@
                   const list = byDay[key] || [];
                   return (
                     <button key={wi+'-'+di} onClick={()=>setSelected(key)} style={{
-                      textAlign:'left', cursor:'pointer', minHeight:74, padding:'6px 7px', borderRadius:'var(--radius-md)',
+                      textAlign:'left', cursor:'pointer', minHeight: isMobile ? 54 : 74, padding: isMobile ? '4px 3px' : '6px 7px', borderRadius:'var(--radius-md)',
                       background: isSel ? 'var(--orange-050)' : (inMonth ? '#fff' : 'var(--gray-50)'),
                       border:'1.5px solid ' + (isSel ? 'var(--orange-500)' : 'var(--gray-100)'),
                       opacity: inMonth ? 1 : .55, display:'flex', flexDirection:'column', gap:4, transition:'var(--t-all)'
