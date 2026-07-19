@@ -19,7 +19,7 @@ The site is **live in production** at **https://rnrexterior.com** with a real bo
 | Schema | `supabase/migrations/0001_init.sql` (applied 2026-07-19 via CLI) |
 | Tenant | `rinse-n-repeat`; Michael's user `fb82a5bc-dfee-47e0-bca8-45088d666236` is sole owner |
 | Credentials | Local file `.rnr-secrets` next to the repo checkout (DB password + Michael's temp password). **Not in git.** DB password is resettable from the Supabase dashboard. |
-| Deploy | `cd site && vercel deploy --prod` (CLI-linked). Git pushes do NOT auto-deploy yet — connect the repo in the Vercel dashboard if you want that. |
+| Deploy | The Vercel project is git-connected: **merging to `main` auto-deploys production**; branch pushes create previews. Project Root Directory is set to `site` (set 2026-07-19 — a merge before this setting existed built the repo root and 404'd the domain for ~4 minutes). CLI deploys (`vercel deploy --prod`) must now run from the **repo root**, not `site/`. |
 
 ## Security model (as shipped, verified live)
 
