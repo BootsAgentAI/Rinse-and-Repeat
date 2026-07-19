@@ -1,0 +1,45 @@
+/* Rinse n Repeat — website UI kit shared data */
+window.RNR_DATA = {
+  brand: {
+    name: 'Rinse n Repeat',
+    tagline: 'Exterior Services',
+    owner: 'Michael Siracki',
+    phone: '1-847-881-6113',
+    email: 'Mic@Siracki.com',
+    website: 'rnrexterior.com',
+    hours: 'Open every day · 9am–6pm',
+    area: 'Plainfield & Naperville, IL',
+    est: 'Est. 2025',
+  },
+  nav: ['Home', 'Services', 'Projects', 'Reviews', 'Contact'],
+  services: [
+    { icon: 'droplets', title: 'Window Washing', desc: 'Streak-free shine inside & out, including hard-to-reach panes.' },
+    { icon: 'spray-can', title: 'Pressure Washing', desc: 'Driveways, sidewalks & patios cleared of dirt, grime & buildup.' },
+    { icon: 'house', title: 'House Soft Washing', desc: 'Safe, low-pressure cleaning for siding and delicate surfaces.' },
+    { icon: 'cloud-rain', title: 'Roof Soft Washing', desc: 'Gentle wash that lifts algae & moss without damaging shingles.' },
+    { icon: 'layers', title: 'Gutter Cleaning', desc: 'Debris removed so water keeps flowing and homes stay protected.' },
+    { icon: 'shield', title: 'Gutter Guards', desc: 'Professional guard installation to keep gutters clog-free.' },
+    { icon: 'grip', title: 'Paver Sanding & Sealing', desc: 'Polymeric sanding and sealing to lock pavers in place.' },
+    { icon: 'building-2', title: 'Commercial Washing', desc: 'Exterior & interior cleaning for buildings of all sizes.' },
+  ],
+  features: [
+    { icon: 'flame', tone: 'dark', body: ['Over the past year, ', '99.9%', " of our customers rated our service as 'Excellent'."] },
+    { icon: 'ban', tone: 'light', body: ['Comprehensive quotes with a ', 'NO HIDDEN FEES', ' policy — the price quoted is the price you pay.'] },
+    { icon: 'zap', tone: 'light', body: ['Latest equipment boosts cleaning efficiency by ', '30%', ' over standard methods.'] },
+    { icon: 'refresh-cw', tone: 'dark', body: ['Repeat customers enjoy a loyalty discount of ', '10%', ' on their next booking.'] },
+    { icon: 'megaphone', tone: 'dark', body: ['For every successful referral, you receive ', '10%', ' off your next service.'] },
+    { icon: 'shield-check', tone: 'light', body: ['100% satisfaction guaranteed — ', 'or we rewash for free', '.'] },
+  ],
+  projects: [
+    { image: 'assets/photos/after-brick.jpeg', category: 'Residential', caption: 'Roof soft washing in Naperville, IL' },
+    { image: 'assets/photos/after-walkway.jpeg', category: 'Commercial', caption: 'Driveway pressure washing in Plainfield, IL' },
+    { image: 'assets/photos/after-blue-house.jpeg', category: 'Residential', caption: 'House soft washing in Naperville, IL' },
+  ],
+  reviews: [
+    { rating: 5, source: 'Google', quote: 'Booked online Sunday night, crew came Tuesday. My driveway looks brand new.', name: 'Marcus D.', meta: 'Plainfield, IL · Verified' },
+    { rating: 5, source: 'Yelp', quote: 'They soft-washed our whole two-story and the siding is spotless. No streaks, no fuss.', name: 'Priya S.', meta: 'Naperville, IL · Verified' },
+    { rating: 5, source: 'Google', quote: 'Gutters were completely clogged. Fixed in an hour and they showed me before/after photos.', name: 'Tom R.', meta: 'Plainfield, IL · Verified' },
+    { rating: 5, source: 'Facebook', quote: 'Honest quote, no hidden fees, and the windows have never looked clearer. Booking again.', name: 'Alyssa K.', meta: 'Naperville, IL · Verified' },
+  ],
+  serviceOptions: ['Window Washing', 'House Soft Washing', 'Roof Soft Washing', 'Concrete Pressure Washing', 'Paver Pressure Washing', 'Paver Sanding & Sealing', 'Vinyl Fence Washing', 'Gutter Cleaning', 'Gutter Guards', 'Commercial Buildings Washing'],
+};
